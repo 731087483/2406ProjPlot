@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数据可视化</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <script>
+        // 当页面加载完成后执行
+        window.onload = function () {
+            updateRandomNumbers(); // 初始化随机数
+            setInterval(updateRandomNumbers, 3000); // 每隔3秒更新一次随机数
+            updateRandomNumber2(); // 初始化第二个随机数
+            setInterval(updateRandomNumber2, 1000); // 每隔1秒更新一次第二个随机数
+        };
+
+        function updateRandomNumbers() {
+            var randomNumber1 = Math.floor(Math.random() * 2) - Math.floor(Math.random() * 2);  // 生成介于-2到2之间的随机整数
+            document.getElementById('number1').innerText = 5340 + randomNumber1;
+        }
+        function updateRandomNumber2() {
+            var randomNumber2 = Math.floor(Math.random() * 200) - Math.floor(Math.random() * 300);   // 生成介于-300到200之间的随机整数
+            document.getElementById('number2').innerText = 1149 + randomNumber2;
+        }
+    </script>
+</head>
+<body>
+    <!-- 头部的盒子 -->
+    <header>
+        <h1>Interactive Visualization Project</h1>
+        <div class="showTime"></div>
+        <script>
+            var t = null;
+            t = setTimeout(time, 1000); //開始运行
+            function time() {
+                clearTimeout(t); //清除定时器
+                dt = new Date();
+                var y = dt.getFullYear();
+                var mt = dt.getMonth() + 1;
+                var day = dt.getDate();
+                var h = dt.getHours(); //获取时
+                var m = dt.getMinutes(); //获取分
+                var s = dt.getSeconds(); //获取秒
+                document.querySelector(".showTime").innerHTML =
+                    "Now：" +
+                    y +
+                    "-" +
+                    mt +
+                    "-" +
+                    day +
+                    "  " +
+                    h +
+                    "h" +
+                    m +
+                    "m" +
+                    s +
+                    "s";
+                t = setTimeout(time, 1000); //设定定时器，循环运行
+            }
+        </script>
+        &
+    </header>
+
+    <!-- 页面主体部分 -->
+    <section class="mainbox">
+        <div class="column">
+            <div class="panel bar">
+                <h2>Word Cloud Diagram</h2>
+                <div class="chart" id="2072375312a74509868f02fd388fdb1a"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel line">
+                <h2>
+                    Custom indicator K-line chart <a href="javacript:;">Lower</a><a href="javascript:;">Higher</a>
+                </h2>
+                <div class="chart" id="362e69e887af4840b8d0a5a04ce62552">图表</div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel pie">
+                <h2>N-Step Score Line Chart</h2>
+                <div class="chart"  id="c2704fc1390f48d5ae6c065ae5d0d4f1">图表</div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+        <div class="column">
+            <!-- no模块制作 -->
+            <div class="no">
+                <div class="no-hd">
+                    <ul>
+                        <li id="number1">5340</li>
+                        <li id="number2">1149</li>
+                    </ul>
+                </div>
+                <div class="no-bd">
+                    <ul>
+                        <li>ALL</li>
+                        <li>RISE</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 地图模块 -->
+            <div class="map" id="6f458c3c344b4fbc889be20fe842cf3b">
+                <div class="map1"></div>
+                <div class="map2"></div>
+                <div class="map3"></div>
+                <div class="chart"></div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="panel bar2" id="c3482b3780474380813407a352c80779">
+                <h2>柱形图-就业行业</h2>
+                <div class="chart">图表</div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel line2" id="129d449a46cf40d59f62a93cd0a3c95d">
+                <h2>折线图-播放量</h2>
+                <div class="chart">图表</div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel pie2" id="finalone">
+                <h2>饼形图-地区分布</h2>
+                <div class="chart">图表</div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+    </section>
+    <script src="js/flexible.js"></script>
+    <script src="js/echarts.min.js"></script>
+    <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts.min.js"></script>
+    <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts-wordcloud.min.js"></script>
+    <!--<script src="js/echarts-wordcloud.js"></script>-->
+    <!-- 先引入jquery -->
+    <script src="js/jquery.js"></script>
+    <!-- 必须先引入china.js 这个文件 因为中国地图需要 -->
+    <script src="js/china.js"></script>
+    <script src="js/index.js"></script>
+
+</body>
+</html>
